@@ -5,6 +5,7 @@ Las bases de proyecto con contenedor propio se publican en `db.tumi-ai.com` en u
 se gestionan con este comando (responden `UNSUPPORTED`). Un token `deploy` no puede usarlo (403).
 
 ```bash
+capsule db create <nombre> --engine postgres [--version 16] [--tier dev|prod]   # 07-dic-2026
 capsule db list                                      # bases del proyecto (ID corto, nombre, motor)
 capsule db access list <db>                          # reglas + cadena de conexión SIN contraseña
 capsule db access add <db> --my-ip --desc "portátil" # tu IP pública actual (/32 o /128)
@@ -13,7 +14,11 @@ capsule db access remove <db> --cidr 203.0.113.7/32  # o el id corto de la regla
 capsule db access set <db> --cidr a --cidr b         # reemplaza TODAS las reglas (idempotente)
 ```
 
-`<db>` es el ID corto de `db list` o el nombre de la base.
+`<db>` es el ID corto de `db list` o el nombre de la base. `--engine`: postgres, mysql, mariadb, redis, mongodb,
+cassandra, clickhouse, elasticsearch, cockroachdb (antes del 07-dic-2026 esto solo existía en la API/dashboard, el
+CLI no tenía `create` y obligaba a desplegar un contenedor de Postgres a mano como proyecto normal — evita eso,
+tiene los mismos problemas de puertos del gateway sin el aislamiento de `db create`). Recién creada no es alcanzable
+desde fuera hasta el primer `db access add`.
 
 ## Conectar
 
